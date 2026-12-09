@@ -1,0 +1,71 @@
+{
+  "catalog_mode": "full",
+  "catalog_records_loaded": 15000,
+  "index_status": {
+    "exists": true,
+    "collection_name": "aurum_products",
+    "status": "green",
+    "points_count": 15000,
+    "indexed_vectors_count": 15000,
+    "payload_schema": [
+      "brand",
+      "active",
+      "locale"
+    ]
+  },
+  "model": "intfloat/multilingual-e5-small",
+  "text_mode": "enriched",
+  "distance": "Cosine",
+  "hnsw_ef": 128,
+  "ndcg_at_10": 0.5489,
+  "recall_at_10": 0.2305,
+  "mrr_at_10": 0.625,
+  "min_relevance_for_binary_metrics": 2,
+  "ann_fidelity_at_10": 1.0,
+  "latency_p50_ms": 17.32,
+  "latency_p95_ms": 19.168,
+  "qdrant_only_latency_p50_ms": 4.563,
+  "qdrant_only_latency_p95_ms": 5.476,
+  "filtered_queries": [
+    {
+      "workload_id": "FILTER-001",
+      "brand": "Einhell",
+      "returned": 10,
+      "all_match_brand": true
+    },
+    {
+      "workload_id": "FILTER-002",
+      "brand": "Apple",
+      "returned": 10,
+      "all_match_brand": true
+    },
+    {
+      "workload_id": "FILTER-003",
+      "brand": "NIKE",
+      "returned": 10,
+      "all_match_brand": true
+    },
+    {
+      "workload_id": "FILTER-004",
+      "brand": "SAMSUNG",
+      "returned": 10,
+      "all_match_brand": true
+    }
+  ],
+  "duplicates_dev": {
+    "score_threshold": 0.94,
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "tn": 7,
+    "exact_id_hits": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "events_verification": {
+    "pass_1_final_count": 15000,
+    "pass_2_final_count": 15000,
+    "idempotent": true
+  }
+}

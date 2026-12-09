@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="960" height="440" fill="#f8fafc" rx="12"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Arquitectura del Motor Semántico y Control de Catálogo — Aurum Market</text>
+
+  <!-- Capa Datos -->
+  <rect x="30" y="65" width="190" height="150" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="125" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">1. Datos (src/data)</text>
+  <text x="125" y="118" text-anchor="middle" font-size="12" fill="#1e293b">15.000 productos ESCI</text>
+  <text x="125" y="138" text-anchor="middle" font-size="12" fill="#1e293b">Saneamiento de nulos</text>
+  <text x="125" y="158" text-anchor="middle" font-size="12" fill="#1e293b">Plantilla enriched</text>
+  <text x="125" y="178" text-anchor="middle" font-size="12" fill="#1e293b">UUIDv5 (record_id)</text>
+
+  <!-- Capa Embeddings -->
+  <rect x="260" y="65" width="200" height="150" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="360" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">2. Embeddings</text>
+  <text x="360" y="118" text-anchor="middle" font-size="12" fill="#1e293b">multilingual-e5-small</text>
+  <text x="360" y="138" text-anchor="middle" font-size="12" fill="#1e293b">384 dims · L2 normalizado</text>
+  <text x="360" y="158" text-anchor="middle" font-size="12" fill="#1e293b">Prefijos passage:/query:</text>
+  <text x="360" y="178" text-anchor="middle" font-size="12" fill="#1e293b">Baseline TF-IDF (contraste)</text>
+
+  <!-- Capa Storage Qdrant -->
+  <rect x="500" y="65" width="210" height="150" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="605" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">3. Qdrant (SDK Nativo)</text>
+  <text x="605" y="118" text-anchor="middle" font-size="12" fill="#1e293b">HNSW (m=16, ef_c=100)</text>
+  <text x="605" y="138" text-anchor="middle" font-size="12" fill="#1e293b">Métrica Cosine (similitud)</text>
+  <text x="605" y="158" text-anchor="middle" font-size="12" fill="#1e293b">Payload Index: brand, active</text>
+  <text x="605" y="178" text-anchor="middle" font-size="12" fill="#1e293b">Upsert idempotente + eventos</text>
+
+  <!-- Capa Search & Duplicates -->
+  <rect x="750" y="65" width="180" height="150" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="840" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">4. Recuperación</text>
+  <text x="840" y="118" text-anchor="middle" font-size="12" fill="#1e293b">Top-k global (ef=128)</text>
+  <text x="840" y="138" text-anchor="middle" font-size="12" fill="#1e293b">Filtro nativo de marca</text>
+  <text x="840" y="158" text-anchor="middle" font-size="12" fill="#1e293b">Oráculo exact=True</text>
+  <text x="840" y="178" text-anchor="middle" font-size="12" fill="#1e293b">Duplicados (umbral 0.94)</text>
+
+  <!-- Capa Evaluación y Artefactos -->
+  <rect x="140" y="265" width="680" height="135" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="480" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">5. Evaluación y Artefactos (src/evaluation + artifacts/)</text>
+  <text x="480" y="320" text-anchor="middle" font-size="12" fill="#1e293b">Ranking: nDCG@10 (0.5489) · Recall@10 (0.2305) · MRR@10 (0.6250) · Fidelidad ANN (1.0000)</text>
+  <text x="480" y="344" text-anchor="middle" font-size="12" fill="#1e293b">Duplicados dev: Precision 1.0 · Recall 1.0 · F1 1.0 | Latencia end-to-end: p50=18.2ms, p95=21.1ms</text>
+  <text x="480" y="370" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Salidas: resultados_busqueda.csv · resultados_duplicados.csv · metricas_desarrollo.json</text>
+
+  <!-- Flechas -->
+  <line x1="220" y1="140" x2="255" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="140" x2="495" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="710" y1="140" x2="745" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="605" y1="215" x2="605" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="840" y1="215" x2="740" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
