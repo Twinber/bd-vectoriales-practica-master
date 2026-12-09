@@ -1,0 +1,20 @@
+# Entornos virtuales y Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Variables de entorno locales (no subir credenciales)
+.env
+
+# Almacenamiento persistente de Qdrant y cachés locales
+qdrant_storage/
+.cache/
+*.egg-info/
+dist/
+build/
+
+# Notebooks y checkpoints
+.ipynb_checkpoints/

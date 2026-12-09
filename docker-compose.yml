@@ -1,0 +1,18 @@
+name: aurum-market-qdrant
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.18.2
+    container_name: aurum-market-qdrant
+    ports:
+      - "6335:6333"
+      - "6336:6334"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/localhost/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 20

@@ -1,0 +1,25 @@
+[project]
+name = "aurum-market"
+version = "0.1.0"
+description = "Motor de búsqueda semántica y control de duplicados para catálogo e-commerce sobre Qdrant."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.9.0",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.2",
+    "qdrant-client>=1.14.0",
+    "scikit-learn>=1.5.0",
+    "sentence-transformers>=3.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
