@@ -11,6 +11,7 @@ from qdrant_client.http.exceptions import UnexpectedResponse
 from qdrant_client.models import (
     Distance,
     HnswConfigDiff,
+    OptimizersConfigDiff,
     PayloadSchemaType,
     PointIdsList,
     PointStruct,
@@ -87,6 +88,7 @@ class QdrantCatalogStore:
                     ef_construct=ef_construct,
                     full_scan_threshold=full_scan_threshold,
                 ),
+                optimizers_config=OptimizersConfigDiff(indexing_threshold=100),
             )
 
         indexes = payload_indexes or [
@@ -174,6 +176,23 @@ class QdrantCatalogStore:
         if not records:
             return None
         return dict(records[0].payload or {})
+
+    def wait_until_indexed(self, timeout_sec: float = 30.0) -> dict[str, Any]:
+        """Espera a que la colección quede en estado green y con HNSW indexado."""
+        import time
+
+        deadline = time.perf_counter() + timeout_sec
+        while True:
+            status = self.get_status()
+            if (
+                status.get("exists")
+                and "green" in str(status.get("status", "")).lower()
+                and (status.get("points_count", 0) == 0 or status.get("indexed_vectors_count", 0) > 0)
+            ):
+                return status
+            if time.perf_counter() >= deadline:
+                return status
+            time.sleep(0.5)
 
     def get_status(self) -> dict[str, Any]:
         """Devuelve el estado actual de la colección, recuento e índices."""

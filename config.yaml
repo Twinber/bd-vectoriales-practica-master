@@ -41,5 +41,5 @@ evaluation:
   ann_fidelity_sample_size: 8
   duplicates:
     candidate_top_k: 5
-    # Se calibrará en desarrollo (altas_desarrollo.csv) antes de evaluar
-    score_threshold: null
+    # Calibrado en desarrollo (margen [0.9101, 0.9717] -> punto medio 0.94)
+    score_threshold: 0.94
