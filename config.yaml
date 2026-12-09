@@ -1,0 +1,45 @@
+# Configuración reproducible del motor Aurum Market
+
+data:
+  catalog_path: "../datos/catalogo_productos.csv.gz"
+  sample_path: "../datos/catalogo_muestra.csv"
+  data_dir: "../datos"
+
+embeddings:
+  model_name: "intfloat/multilingual-e5-small"
+  dimension: 384
+  text_mode: "enriched"
+  passage_prefix: "passage: "
+  query_prefix: "query: "
+  normalize_embeddings: true
+  max_seq_length: 256
+  batch_size: 64
+  device: "cpu"
+
+qdrant:
+  collection_name: "aurum_products"
+  distance: "Cosine"
+  hnsw:
+    m: 16
+    ef_construct: 100
+    full_scan_threshold: 1000
+  search:
+    hnsw_ef: 128
+  payload_indexes:
+    - field_name: "brand"
+      field_schema: "keyword"
+    - field_name: "active"
+      field_schema: "bool"
+    - field_name: "locale"
+      field_schema: "keyword"
+
+evaluation:
+  top_k: 10
+  min_relevance_for_binary_metrics: 2  # E (3) y S (2) se consideran relevantes
+  latency_warmup_runs: 2
+  latency_repeats: 5
+  ann_fidelity_sample_size: 8
+  duplicates:
+    candidate_top_k: 5
+    # Se calibrará en desarrollo (altas_desarrollo.csv) antes de evaluar
+    score_threshold: null
