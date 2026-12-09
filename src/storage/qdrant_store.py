@@ -190,6 +190,57 @@ class QdrantCatalogStore:
             "payload_schema": list((info.payload_schema or {}).keys()),
         }
 
+    def apply_catalog_events(
+        self,
+        events_df: pd.DataFrame,
+        encoder: Any,
+        text_mode: str = "enriched",
+        wait: bool = True,
+    ) -> dict[str, Any]:
+        """Aplica eventos ordenados por sequence (altas, actualizaciones y bajas) de forma idempotente."""
+        self.check_health()
+        ordered = events_df.sort_values("sequence", kind="mergesort").reset_index(drop=True)
+
+        updated_ids: list[str] = []
+        inserted_ids: list[str] = []
+        deleted_ids: list[str] = []
+
+        for _, row in ordered.iterrows():
+            op = str(row["operation"]).strip().upper()
+            record_id = str(row["record_id"])
+            if op == "UPSERT":
+                existed = self.get_by_id(record_id) is not None
+                text = build_document_text(row, mode=text_mode)  # type: ignore[arg-type]
+                vec = encoder.encode_passages([text], batch_size=1, show_progress_bar=False)
+                self.upsert_products(
+                    pd.DataFrame([row]),
+                    vec,
+                    text_mode=text_mode,
+                    batch_size=1,
+                    wait=wait,
+                )
+                if existed:
+                    updated_ids.append(record_id)
+                else:
+                    inserted_ids.append(record_id)
+            elif op == "DELETE":
+                self.delete_by_record_ids([record_id], wait=wait)
+                deleted_ids.append(record_id)
+            else:
+                raise ValueError(f"Operación no soportada en eventos: {op}")
+
+        status = self.get_status()
+        return {
+            "events_processed": len(ordered),
+            "updated_count": len(updated_ids),
+            "inserted_count": len(inserted_ids),
+            "deleted_count": len(deleted_ids),
+            "updated_ids": updated_ids,
+            "inserted_ids": inserted_ids,
+            "deleted_ids": deleted_ids,
+            "final_points_count": status["points_count"],
+        }
+
     def safe_cleanup(self, confirm_token: str | None) -> bool:
         """Elimina la colección solo si el token coincide con DELETE:<collection_name>."""
         expected = f"DELETE:{self.collection_name}"
