@@ -41,8 +41,8 @@ def main() -> None:
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
 
     data_dir = Path(os.getenv("DATA_DIR", cfg["data"]["data_dir"]))
-    catalog_path = (
-        Path(cfg["data"]["sample_path"]) if args.sample else Path(cfg["data"]["catalog_path"])
+    catalog_path = data_dir / (
+        "catalogo_muestra.csv" if args.sample else "catalogo_productos.csv.gz"
     )
     qdrant_url = os.getenv("QDRANT_URL", "http://localhost:6335")
     collection_name = os.getenv("QDRANT_COLLECTION", cfg["qdrant"]["collection_name"])

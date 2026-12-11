@@ -33,7 +33,8 @@ def test_null_sanitization_never_produces_nan_literal() -> None:
 
 
 def test_catalog_sample_ids_are_unique_uuids() -> None:
-    df = load_catalog("../datos/catalogo_muestra.csv")
+    data_dir = Path(os.getenv("DATA_DIR", "../datos"))
+    df = load_catalog(data_dir / "catalogo_muestra.csv")
     assert len(df) == 1500
     assert df["record_id"].nunique() == 1500
     assert df["product_id"].nunique() == 1500

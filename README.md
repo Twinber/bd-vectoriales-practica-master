@@ -8,12 +8,15 @@ Sistema de descubrimiento semántico y detección de altas duplicadas sobre un c
 
 - **Python** `>= 3.12`
 - **uv** (`curl -LsSf https://astral.sh/uv/install.sh | sh`)
-- **Docker** y **Docker Compose** (`docker-compose`) para levantar Qdrant en local
+- **Docker** y **Docker Compose** (`docker compose` o `docker-compose`) para levantar Qdrant en local
 - ~2 GB de disco libre (dependencias, modelo `multilingual-e5-small` y almacenamiento de Qdrant)
+- Carpeta `datos/` con los CSV del caso (por defecto se espera en `../datos`, configurable mediante `DATA_DIR` en `.env`)
 
 ---
 
 ## 2. Instalación y arranque rápido
+
+Desde la raíz del repositorio (`aurum-market/`):
 
 ```bash
 # 1. Crear entorno e instalar dependencias fijadas en uv.lock
@@ -21,9 +24,10 @@ uv sync
 
 # 2. Copiar plantilla de variables de entorno (sin secretos)
 cp .env.example .env
+# Si los CSV están en otra ruta distinta a ../datos, editar DATA_DIR en .env
 
 # 3. Levantar Qdrant local (puerto 6335 HTTP / 6336 gRPC)
-docker-compose up -d
+docker compose up -d   # o `docker-compose up -d` según la versión instalada
 curl -sSf http://localhost:6335/readyz
 ```
 
@@ -50,7 +54,10 @@ curl -sSf http://localhost:6335/readyz
 # Prueba rápida sobre la muestra de 1.500 productos (~50 s en CPU)
 PYTHONPATH=. uv run python scripts/run_pipeline.py --sample
 
-# Ejecución completa sobre los 15.000 productos (~8 min la 1.ª vez en CPU; <20 s con caché)
+# Ejecución completa en entorno limpio sobre los 15.000 productos (~8 min en CPU; <20 s con caché)
+PYTHONPATH=. uv run python scripts/run_pipeline.py
+
+# Si la colección ya existía y quieres recrearla desde cero:
 ALLOW_COLLECTION_RESET=true PYTHONPATH=. uv run python scripts/run_pipeline.py
 
 # Comparativa de representaciones en desarrollo (TF-IDF vs MiniLM vs E5-small base/enriched)
@@ -88,7 +95,9 @@ uv run pytest -v
 
 ## 6. Limpieza segura y solución de fallos comunes
 
+- **`docker compose` vs `docker-compose`:** en sistemas con Compose v1 usa `docker-compose up -d`; con plugin v2 usa `docker compose up -d`.
+- **No encuentra los CSV:** verifica `DATA_DIR` en `.env` (por defecto `../datos` relativo a `aurum-market/`).
 - **Puerto ocupado:** si el puerto `6335` estuviera en uso, cambia `6335:6333` en `docker-compose.yml` y `QDRANT_URL` en `.env`.
-- **Qdrant no responde:** verifica con `docker-compose ps` y `docker-compose logs qdrant`.
-- **Caché de embeddings:** la primera ejecución completa codifica los 15.000 productos en `.cache/embeddings/` (~22 MB); si cambias el modelo o la plantilla, borra `.cache/embeddings/` o lanza con `ALLOW_COLLECTION_RESET=true`.
-- **Detener y limpiar:** `docker-compose down` detiene el contenedor conservando los datos; `docker-compose down -v` elimina los volúmenes locales.
+- **Qdrant no responde:** verifica con `docker compose ps` (o `docker-compose ps`) y `docker compose logs qdrant`.
+- **Caché de embeddings:** la primera ejecución completa codifica los 15.000 productos en `.cache/embeddings/` (~22 MB); si cambias el modelo o la plantilla, borra `.cache/embeddings/` y lanza con `ALLOW_COLLECTION_RESET=true`.
+- **Detener y limpiar:** `docker compose down` detiene el contenedor conservando los datos; `docker compose down -v` elimina los volúmenes locales.
