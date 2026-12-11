@@ -25,6 +25,7 @@ packages = ["src", "scripts"]
 [project.scripts]
 aurum-run = "scripts.run_pipeline:main"
 aurum-compare = "scripts.compare_representations:main"
+aurum-search = "scripts.search_cli:main"
 
 [dependency-groups]
 dev = [

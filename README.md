@@ -63,6 +63,10 @@ ALLOW_COLLECTION_RESET=true uv run aurum-run
 # Comparativa de representaciones en desarrollo (TF-IDF vs MiniLM vs E5-small base/enriched)
 uv run aurum-compare
 
+# Búsqueda interactiva desde terminal (global o filtrada por marca)
+uv run aurum-search "estantes sin taladro" --top-k 5
+uv run aurum-search "zapatillas correr" --brand NIKE --top-k 5
+
 # Suite de pruebas unitarias e integración
 uv run pytest -v
 ```
