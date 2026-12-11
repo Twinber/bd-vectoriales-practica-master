@@ -63,13 +63,27 @@ ALLOW_COLLECTION_RESET=true uv run aurum-run
 # Comparativa de representaciones en desarrollo (TF-IDF vs MiniLM vs E5-small base/enriched)
 uv run aurum-compare
 
-# Búsqueda interactiva desde terminal (global o filtrada por marca)
+# Búsqueda interactiva desde terminal (global, filtrada o exacta)
 uv run aurum-search "estantes sin taladro" --top-k 5
 uv run aurum-search "zapatillas correr" --brand NIKE --top-k 5
+uv run aurum-search "estantes sin taladro" --exact --config config.yaml
 
 # Suite de pruebas unitarias e integración
 uv run pytest -v
 ```
+
+#### Referencia de flags CLI
+
+- **`aurum-run`**
+  - `--config <ruta>`: fichero de configuración YAML (por defecto `config.yaml`).
+  - `--sample`: ejecuta el flujo sobre `catalogo_muestra.csv` (1.500 productos) en lugar del catálogo completo.
+- **`aurum-search <query>`**
+  - `--top-k <n>`: número máximo de resultados a devolver (por defecto `5`).
+  - `--brand <marca>`: filtra por coincidencia exacta de marca dentro de Qdrant.
+  - `--exact`: desactiva HNSW y ejecuta búsqueda exacta (`exact=True`) como oráculo.
+  - `--config <ruta>`: fichero de configuración YAML (por defecto `config.yaml`).
+- **`aurum-compare`**
+  - No recibe flags; compara en desarrollo `TF-IDF`, `MiniLM-L12-v2` y `multilingual-e5-small` (`base` y `enriched`).
 
 ### Salidas generadas en `artifacts/`
 - `resultados_busqueda.csv`: top-10 por cada consulta de `consultas_evaluacion.csv` (120 filas, IDs únicos por consulta).
