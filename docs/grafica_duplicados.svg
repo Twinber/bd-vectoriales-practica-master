@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="760" height="190" fill="#f8fafc" rx="8" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Separación de duplicados en desarrollo (14 casos) y franjas de decisión</text>
+
+  <!-- Escala X: 0.85 en x=50, 1.00 en x=710 -> ancho=660 para 0.15 (4400 px por 1.0) -->
+  <!-- Zona verde (< 0.90): x=50 a x=270 -->
+  <rect x="50" y="42" width="220" height="86" fill="#dcfce7" opacity="0.6"/>
+  <text x="160" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Publicación directa (&lt; 0.90)</text>
+
+  <!-- Zona gris (0.90 - 0.96): x=270 a x=534 -->
+  <rect x="270" y="42" width="264" height="86" fill="#fef3c7" opacity="0.7"/>
+  <text x="402" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">Zona gris: revisión humana (0.90–0.96)</text>
+
+  <!-- Zona roja (>= 0.96): x=534 a x=710 -->
+  <rect x="534" y="42" width="176" height="86" fill="#fee2e2" opacity="0.7"/>
+  <text x="622" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">Bloqueo auto (&gt;= 0.96)</text>
+
+  <!-- Eje horizontal -->
+  <line x1="50" y1="128" x2="710" y2="128" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Ticks: 0.85=50, 0.88=182, 0.90=270, 0.92=358, 0.94=446, 0.96=534, 0.98=622, 1.00=710 -->
+  <text x="50" y="144" text-anchor="middle" font-size="10" fill="#475569">0.85</text>
+  <text x="182" y="144" text-anchor="middle" font-size="10" fill="#475569">0.88</text>
+  <text x="270" y="144" text-anchor="middle" font-size="10" fill="#475569">0.90</text>
+  <text x="358" y="144" text-anchor="middle" font-size="10" fill="#475569">0.92</text>
+  <text x="446" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0.94</text>
+  <text x="534" y="144" text-anchor="middle" font-size="10" fill="#475569">0.96</text>
+  <text x="622" y="144" text-anchor="middle" font-size="10" fill="#475569">0.98</text>
+  <text x="710" y="144" text-anchor="middle" font-size="10" fill="#475569">1.00</text>
+
+  <!-- Línea de corte calibrada 0.94 (x=446) -->
+  <line x1="446" y1="64" x2="446" y2="128" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="446" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Umbral 0.94</text>
+
+  <!-- 7 No-duplicados (x = 50 + (s - 0.85)*4400): 0.8644->113.4, 0.8737->154.3, 0.8818->189.9, 0.8851->204.4, 0.8888->220.7, 0.9101->314.4 -->
+  <circle cx="113.4" cy="98" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="154.3" cy="92" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="154.3" cy="105" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="189.9" cy="98" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="204.4" cy="93" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="220.7" cy="103" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="314.4" cy="98" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- 7 Duplicados: 0.9717->585.5, 0.9744->597.4, 0.9830->635.2, 0.9893->662.9, 0.9912->671.3, 0.9939->683.2, 0.9982->702.1 -->
+  <circle cx="585.5" cy="98" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="597.4" cy="92" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="635.2" cy="98" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="662.9" cy="104" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="671.3" cy="92" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="683.2" cy="103" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="702.1" cy="97" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Leyenda inferior -->
+  <circle cx="235" cy="170" r="5" fill="#16a34a"/>
+  <text x="245" y="174" font-size="10.5" fill="#1e293b">No duplicados (0.8644 – 0.9101)</text>
+  <circle cx="455" cy="170" r="5" fill="#dc2626"/>
+  <text x="465" y="174" font-size="10.5" fill="#1e293b">Duplicados reales (0.9717 – 0.9982)</text>
+</svg>
