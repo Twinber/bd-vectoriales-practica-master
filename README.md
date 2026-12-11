@@ -52,16 +52,16 @@ curl -sSf http://localhost:6335/readyz
 
 ```bash
 # Prueba rápida sobre la muestra de 1.500 productos (~50 s en CPU)
-PYTHONPATH=. uv run python scripts/run_pipeline.py --sample
+uv run aurum-run --sample
 
 # Ejecución completa en entorno limpio sobre los 15.000 productos (~8 min en CPU; <20 s con caché)
-PYTHONPATH=. uv run python scripts/run_pipeline.py
+uv run aurum-run
 
 # Si la colección ya existía y quieres recrearla desde cero:
-ALLOW_COLLECTION_RESET=true PYTHONPATH=. uv run python scripts/run_pipeline.py
+ALLOW_COLLECTION_RESET=true uv run aurum-run
 
 # Comparativa de representaciones en desarrollo (TF-IDF vs MiniLM vs E5-small base/enriched)
-PYTHONPATH=. uv run python scripts/compare_representations.py
+uv run aurum-compare
 
 # Suite de pruebas unitarias e integración
 uv run pytest -v
